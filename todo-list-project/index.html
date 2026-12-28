@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>لیست کارهای من</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <main class="app">
+      <header>
+        <div class="badge">برنامه مدیریت کارها</div>
+        <h1>لیست کارهای من ✨</h1>
+        <p>کارهای روزانه‌ات را مرتب و با خیال راحت مدیریت کن.</p>
+      </header>
+      <form id="taskForm">
+        <label for="taskInput">کار جدید</label>
+        <div class="entry">
+          <input id="taskInput" placeholder="مثلاً مطالعه فصل سوم..." autocomplete="off" maxlength="120">
+          <button id="addBtn" type="submit" disabled>+ افزودن</button>
+        </div>
+      </form>
+      <section class="panel">
+        <div class="row">
+          <h2>کارها <span id="count">۰ کار فعال مانده</span></h2>
+          <div class="filters" aria-label="فیلتر کارها">
+            <button type="button" class="selected" data-filter="all">همه</button>
+            <button type="button" data-filter="active">فعال</button>
+            <button type="button" data-filter="completed">انجام‌شده</button>
+          </div>
+        </div>
+        <ul id="taskList" aria-live="polite"></ul>
+        <p id="empty" class="empty">هنوز کاری در این بخش وجود ندارد 🌱</p>
+      </section>
+      <footer>هر قدم کوچک، یک پیشرفت بزرگ است.</footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+
+</html>
