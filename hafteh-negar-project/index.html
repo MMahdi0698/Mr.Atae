@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هفته‌نگار | پیگیری عادت‌ها</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark"><span></span><span></span><span></span><span></span></div>
+        <div>
+          <h1>هفته‌نگار</h1>
+          <p>قدم‌های کوچک، پیشرفت‌های بزرگ</p>
+        </div>
+      </div>
+      <div class="week-chip" id="weekRange">این هفته</div>
+    </header>
+
+    <section class="stats">
+      <article class="stat-card main-stat">
+        <div class="stat-label">پیشرفت این هفته</div>
+        <div class="main-stat-line">
+          <strong id="overallPercent">۰٪</strong>
+          <span id="overallCount">۰ از ۰</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-label">بهترین روند</div>
+        <strong class="stat-number" id="bestStreak">۰</strong>
+        <span class="stat-note">روز متوالی</span>
+      </article>
+      <article class="stat-card today-card">
+        <div class="stat-label">امروز</div>
+        <strong class="stat-number" id="todayCount">۰ / ۰</strong>
+        <span class="stat-note">عادت انجام‌شده</span>
+      </article>
+    </section>
+
+    <section class="add-section">
+      <form id="habitForm" class="add-form">
+        <input id="habitInput" type="text" maxlength="60" placeholder="مثلاً ۳۰ دقیقه مطالعه" autocomplete="off">
+        <button type="submit">+ افزودن عادت</button>
+      </form>
+      <p class="form-message" id="formMessage" aria-live="polite"></p>
+    </section>
+
+    <section class="board">
+      <div class="board-heading">
+        <div>
+          <h2>عادت‌های من</h2>
+          <p>هر روزی را که عادتت را انجام دادی، علامت بزن.</p>
+        </div>
+        <span class="habit-total" id="habitTotal">۰ عادت</span>
+      </div>
+      <div id="habitList" class="habit-list"></div>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">✦</div>
+        <h3>هنوز عادتی اضافه نکردی</h3>
+        <p>اولین عادتت را بنویس و از همین امروز شروع کن.</p>
+      </div>
+      <div class="board-footer">
+        <button type="button" class="reset-button" id="resetButton">↻ ریست هفته</button>
+      </div>
+    </section>
+    <footer>هفته‌نگار · برنامه‌ریزی ساده برای هر روز</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
