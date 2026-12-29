@@ -1,0 +1,263 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Design tokens */
+:root {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #de3b3d;
+  --accent-dark: #b91c1c;
+  --done: #94a3b8;
+}
+
+/* Base mobile rules */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 2rem 1rem;
+}
+
+/* Shared centered column for the header, card and footer */
+.app-header,
+.app,
+.page-footer {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--muted);
+}
+
+/* Hides an element visually but keeps it for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Task card */
+.task-card {
+  background-color: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
+}
+
+/* Add task form (stacked on mobile) */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.task-input {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  transition: border-color 0.2s ease;
+}
+
+.task-input:focus-visible {
+  border-color: var(--accent);
+}
+
+.btn-add {
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-add:hover:not(:disabled) {
+  background-color: var(--accent-dark);
+}
+
+.btn-add:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-add:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* Filter buttons */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter-btn {
+  padding: 0.4rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  background-color: var(--panel);
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  background-color: var(--border);
+  border-color: #94a3b8;
+}
+
+.filter-btn.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Task list and items */
+.task-list {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s ease;
+}
+
+.task-item:hover {
+  background-color: var(--bg);
+}
+
+.task-checkbox {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.task-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* Completed task look */
+.task-item.done .task-text {
+  color: var(--done);
+  text-decoration: line-through;
+}
+
+.btn-delete {
+  flex-shrink: 0;
+  padding: 0.35rem 0.6rem;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-delete:hover {
+  background-color: rgba(222, 59, 61, 0.1);
+  color: var(--accent);
+}
+
+.empty-message {
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.tasks-left {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Visible keyboard focus ring */
+.btn-add:focus-visible,
+.filter-btn:focus-visible,
+.btn-delete:focus-visible,
+.task-checkbox:focus-visible,
+.task-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.page-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Tablet and desktop breakpoint */
+@media (min-width: 640px) {
+  body {
+    padding: 3rem 1.5rem;
+  }
+
+  .app-header h1 {
+    font-size: 2.25rem;
+  }
+
+  .task-card {
+    padding: 1.75rem;
+  }
+
+  /* Input and button sit side-by-side */
+  .task-form {
+    flex-direction: row;
+  }
+
+  .btn-add {
+    flex-shrink: 0;
+  }
+}
