@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task List — Small Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>My Task List</h1>
+    <p class="subtitle">A small task manager built with pure HTML, CSS and JavaScript</p>
+  </header>
+
+  <main class="app">
+    <section class="task-card" aria-label="Task manager">
+
+      <form id="task-form" class="task-form" autocomplete="off">
+        <label for="task-input" class="visually-hidden">New task</label>
+        <input type="text" id="task-input" name="task" class="task-input" placeholder="What needs to be done?" maxlength="120">
+        <button type="submit" id="add-button" class="btn-add" disabled>Add Task</button>
+      </form>
+
+      <div id="filter-group" class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done</button>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+
+      <p id="empty-message" class="empty-message" hidden></p>
+
+      <p id="tasks-left" class="tasks-left" aria-live="polite">0 tasks left</p>
+
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>&copy; 2026 Small Task Manager. State lives in memory, so a refresh resets the list.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
